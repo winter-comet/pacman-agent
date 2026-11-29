@@ -32,6 +32,7 @@ def choose_mode(role, turn, memory, params):
 
 def attacker_mode(turn, params):
     """Attack until it is time to bank the food carried, and defend once there is nothing left to eat."""
+
     # The game ends once all but 2 of the enemy food are banked, so the last 2 are not worth taking.
     nothing_left_to_eat = turn.food_left <= 2
 
@@ -52,6 +53,7 @@ def attacker_mode(turn, params):
 
 def defender_may_attack(turn, memory, params, late_game):
     """Whether the defender plays the attacker rules this turn. Conditions: when scared for long, when behind late in the game, or after a quiet spell without invaders."""
+
     # A scared ghost cannot eat invaders, so it is more useful on the enemy half.
     scared_for_long = turn.scared_timer > params['mode_scared_attack_timer']
     if scared_for_long:

@@ -22,12 +22,12 @@ def create_team_context(first_index, second_index, is_red, params_path=None, deb
     """Load the params and build the context shared by both agents. An explicit params_path must load without issues."""
     params = load_params(params_path)
     indices = (first_index, second_index)
-    debug_enabled = parse_flag(debug)
+    debug_enabled = parse_debug_flag(debug)
     context = TeamContext(bool(is_red), indices, params, debug_enabled)
     return context
 
 
-def parse_flag(value, default=False):
+def parse_debug_flag(value, default=False):
     """An option value from --redOpts as a boolean ('1', 'true', 'yes', 'on')."""
     if value is None:
         return default
