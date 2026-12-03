@@ -7,3 +7,6 @@ __pycache__/
 
 # Game logs, replays and scores written by capture.py
 www/
+
+# Training data
+tuning/slurm-*.out
