@@ -1,6 +1,7 @@
-#!/bin/bash
+#!/bin/bash -l
 #SBATCH --job-name=pac-tune
 #SBATCH --partition=all
+#SBATCH --reservation=fri
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=32
@@ -8,5 +9,9 @@
 #SBATCH --time=00:30:00
 #SBATCH --output=tuning/slurm-%j.out
 
+set -e
 cd "$SLURM_SUBMIT_DIR"
-## TODO: Finish script for agent parameter tuning.
+module load Python  # The same Python module the venv was created with
+
+# NOTE: --minutes should always be below --time
+venv/bin/python harness/tune.py --run-dir "harness/runs/$SLURM_JOB_ID" --rounds 5 --minutes 25 "$@"
