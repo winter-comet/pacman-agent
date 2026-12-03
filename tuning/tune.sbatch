@@ -14,4 +14,4 @@ cd "$SLURM_SUBMIT_DIR"
 module load Python  # The same Python module the venv was created with
 
 # NOTE: --minutes should always be below --time
-venv/bin/python harness/tune.py --run-dir "harness/runs/$SLURM_JOB_ID" --rounds 1000 --minutes 60 "$@"
+venv/bin/python harness/tune.py --run-dir "harness/runs/$SLURM_JOB_ID" --rounds 1000 --minutes 30 "$@"
